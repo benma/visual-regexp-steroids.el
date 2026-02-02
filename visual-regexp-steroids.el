@@ -368,6 +368,20 @@ and the message line."
     (let ((isearch-search-fun-function 'vr--isearch-search-fun-function))
       (isearch-backward-regexp))))
 
+;;;###autoload
+(defun vr/select-isearch-forward ()
+  "Like the function `vr/isearch-forward', but select the engine first."
+  (interactive)
+  (let ((vr/engine (vr--select-engine)))
+    (call-interactively #'vr/isearch-forward)))
+
+;;;###autoload
+(defun vr/select-isearch-backward ()
+  "Like the function `vr/isearch-backward', but select the engine first."
+  (interactive)
+  (let ((vr/engine (vr--select-engine)))
+    (call-interactively #'vr/isearch-backward)))
+
 (defvar vr--isearch-cache-key nil)
 (defvar vr--isearch-cache-val nil)
 
