@@ -406,7 +406,12 @@ and the message line."
   (let* ((is-called-from-lazy-highlighting bound) ;; we assume only lazy highlighting sets a bound. isearch does not, and neither does our own vr/query-replace.
          matches-vec ;; stores matches from regexp.py
          message-line ;; message from regexp.py
-         (regexp (if (eq vr/engine 'pcre2el) (pcre-to-elisp string) string))
+         ;; isearch does not run vr/initialize-hook, so apply the default modifiers (e.g. MULTILINE for ^ and $) here.
+         (regexp (if (eq vr/engine 'pcre2el)
+                     (pcre-to-elisp string)
+                   (concat (let ((vr--regexp-modifiers vr/default-regexp-modifiers))
+                             (vr--get-regexp-modifiers-prefix))
+                           string)))
          (start
           (if forward
               (if is-called-from-lazy-highlighting (window-start (selected-window)) (point))
